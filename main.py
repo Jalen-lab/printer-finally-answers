@@ -64,6 +64,14 @@ def main() -> None:
     with open(path, "w", encoding="utf-8") as handle:
         handle.write(LINE)
     os.chmod(path, 0o644)
+    with open(path, "rb") as handle:
+        written = handle.read()
+    if written != LINE.encode("utf-8"):
+        raise ValueError("entry.txt on disk does not match the entry line")
+    if written.count(b"\n") != 0:
+        raise ValueError("entry.txt must hold exactly one line")
+    if LINE.count(".") != 1 or not LINE.endswith("."):
+        raise ValueError("entry must be exactly one sentence")
     print(LINE)
 
 
